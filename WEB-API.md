@@ -1,4 +1,4 @@
-## WEB API（非同期通信） クライアント側
+## クライアント側
 
 以下のサンプルコードは、JavaScriptでWEB API（LoginCheck.php）を呼び出してログイン認証を行う非同期処理の例です。  
 
