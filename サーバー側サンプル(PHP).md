@@ -1,20 +1,19 @@
 
-
-
-<?php
-/**
- * ユーザーID、パスワード認証
- */
-class LoginCheck{
-    //クラス変数を定義します
-    private $login_user = [];                              // userテーブルデータを保持する配列変数
-    private $db_connection_model;                          // DbConnectionModelのインスタンスを保持
-    private $user_table_model;                             // UserTableModelのインスタンスを保持
-    private $auth_logic_model;                             // AuthLogicModelのインスタンスを保持   
-    private $uid;                                          // ログインページで入力したUIDを保持
-    private $plain_password;                               // ログインページで入力したパスワードを保持
-    private $hashed_password;                              // userテーブルの暗号化されたパスワードを保持
-    private $pass_indicate_debug;                          // 認証結果　Ok:'Authentication_OK' NG:'Authentication_NG'
+```
+<?php  
+/**  
+ * ログインチェック　ユーザーID、パスワード認証  
+ */  
+class LoginCheck{  
+    //クラス変数を定義します  
+    private $login_user = [];                              // userテーブルデータを保持する配列変数  
+    private $db_connection_model;                          // DbConnectionModelのインスタンスを保持  
+    private $user_table_model;                             // UserTableModelのインスタンスを保持  
+    private $auth_logic_model;                             // AuthLogicModelのインスタンスを保持     
+    private $uid;                                          // ログインページで入力したUIDを保持  
+    private $plain_password;                               // ログインページで入力したパスワードを保持  
+    private $hashed_password;                              // userテーブルの暗号化されたパスワードを保持  
+    private $pass_indicate_debug;                          // 認証結果　Ok:'Authentication_OK' NG:'Authentication_NG'  
 
     /******************************************************
      * コンストラクタ
@@ -38,13 +37,14 @@ class LoginCheck{
 
         $this->auth_logic_model->session_start();                                                  // セッションを再開します
 
-
-        /* リクエストパラメーターのチェック */
+        /*<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< 
+         * リクエストパラメーターのチェック 
+         *<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<</
         if (isset($_POST['login']) && $_POST['login'] === "ログイン") {
 
             if (isset($_POST['uid']) && isset($_POST['password'])) {
 
-                /* 
+                /*
                  * ユーザーIDとパスワードチェック
                  * userテーブルとの照合
                  */
@@ -59,7 +59,6 @@ class LoginCheck{
                  */
                 if (!empty($this->login_user)) {
                     // 認証OK
- 
                     $this->hashed_password = trim(stripslashes($this->login_user['password']));    // テーブルの暗号化されたパスワード
                     $this->plain_password = htmlspecialchars($_POST['password'], ENT_QUOTES, 'UTF-8');  // ログインページで入力した平文パスワード
 
@@ -68,8 +67,13 @@ class LoginCheck{
                         $this->auth_logic_model->set_login_user_to_session($this->login_user) ;    // ログインユーザー情報をセッションに保存
                         
                         $this->pass_indicate_debug='Authentication_OK';
-                        header('Content-Type: application/json');                                  // JSONとして送信
-                        echo json_encode(["status" => $this->pass_indicate_debug]);                // 認証成功を返す
+
+                        /*<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                         * レスポンスヘッダー ： Content-Type: application/json
+                         * JSON形式に変換してレスポンスを返す
+                         *<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<</
+                        header('Content-Type: application/json');                                  // Content-Type: application/jsonとする
+                        echo json_encode(["status" => $this->pass_indicate_debug]);                // JSON形式でレスポンスを返す
                     } else {
                         // 認証NG
                         echo json_encode(["status" => $this->pass_indicate_debug]);                // 認証失敗を返す
@@ -93,3 +97,4 @@ require_once(__DIR__ . "/BaseConfig.php");
 $controller = new ReceiptLoginController(); // クラスのインスタンスを作成
 $controller->handleRequest(); // メソッドを呼び出す
 ?>
+```
